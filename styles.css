@@ -1,24 +1,40 @@
 :root {
-  color-scheme: light;
-  --bg: #f5f7fb;
-  --surface: #ffffff;
-  --text: #14213d;
-  --muted: #5b6b85;
-  --primary: #4f46e5;
-  --primary-dark: #3730a3;
-  --border: #dfe7f2;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --accent-color: #0066cc;
+  --accent-hover: #0052a3;
+}
+
+html[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --border-color: #404040;
+  --accent-color: #4da6ff;
+  --accent-hover: #66b3ff;
 }
 
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--text-primary);
+  background: var(--bg-primary);
   line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -31,13 +47,15 @@ a {
   margin: 0 auto;
 }
 
+/* Header & Navigation */
 .site-header {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-primary);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .nav-bar {
@@ -49,23 +67,56 @@ a {
 
 .brand {
   font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.brand:hover {
+  color: var(--accent-color);
 }
 
 .site-nav {
   display: flex;
-  gap: 1.25rem;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .site-nav a {
-  color: var(--muted);
+  color: var(--text-primary);
+  text-decoration: none;
   font-weight: 500;
+  transition: color 0.2s ease;
 }
 
-.site-nav a.active,
-.site-nav a:hover {
-  color: var(--primary);
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--accent-color);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  font-size: 1.25rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--accent-color);
+}
+
+.theme-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
 }
 
 .hero {
@@ -89,7 +140,7 @@ a {
   letter-spacing: 0.24em;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--accent-color);
   margin-bottom: 0.75rem;
 }
 
@@ -98,6 +149,7 @@ h2,
 h3 {
   line-height: 1.2;
   margin-top: 0;
+  color: var(--text-primary);
 }
 
 h1 {
@@ -105,9 +157,24 @@ h1 {
   margin-bottom: 1rem;
 }
 
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
 .lead {
   font-size: 1.05rem;
-  color: var(--muted);
+  color: var(--text-secondary);
   max-width: 640px;
 }
 
@@ -124,6 +191,9 @@ h1 {
   border-radius: 999px;
   font-weight: 600;
   transition: transform 0.2s ease, background 0.2s ease;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .btn:hover {
@@ -131,28 +201,39 @@ h1 {
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: var(--accent-color);
   color: #fff;
 }
 
 .btn-primary:hover {
-  background: var(--primary-dark);
+  background: var(--accent-hover);
 }
 
 .btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-secondary);
 }
 
 .hero-card,
 .info-panel,
 .contact-form,
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 1rem;
-  box-shadow: 0 10px 30px rgba(20, 33, 61, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="dark"] .hero-card:hover,
+html[data-theme="dark"] .info-panel:hover,
+html[data-theme="dark"] .card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .hero-card,
@@ -162,6 +243,11 @@ h1 {
 
 .section {
   padding: 2rem 0 4rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section:last-of-type {
+  border-bottom: none;
 }
 
 .section-heading {
@@ -178,6 +264,14 @@ h1 {
   padding: 1.5rem;
 }
 
+.card h3 {
+  color: var(--text-primary);
+}
+
+.card p {
+  color: var(--text-secondary);
+}
+
 .contact-layout {
   grid-template-columns: 1fr 1fr;
 }
@@ -192,29 +286,33 @@ label {
   display: grid;
   gap: 0.4rem;
   font-weight: 600;
+  color: var(--text-primary);
 }
 
 input,
 textarea {
   width: 100%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-color);
   border-radius: 0.75rem;
   padding: 0.8rem 0.9rem;
   font: inherit;
-  color: var(--text);
-  background: #fbfdff;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  transition: border-color 0.2s ease, background-color 0.3s ease;
 }
 
 input:focus,
 textarea:focus {
-  outline: 2px solid rgba(79, 70, 229, 0.2);
-  border-color: var(--primary);
+  outline: 2px solid rgba(0, 102, 204, 0.2);
+  border-color: var(--accent-color);
 }
 
 .site-footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-color);
   padding: 1.5rem 0 2rem;
-  color: var(--muted);
+  color: var(--text-secondary);
+  background-color: var(--bg-secondary);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .footer-content {
@@ -222,6 +320,10 @@ textarea:focus {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.footer-content p {
+  margin: 0.5rem 0;
 }
 
 @media (max-width: 760px) {
@@ -240,9 +342,23 @@ textarea:focus {
   .site-nav {
     flex-wrap: wrap;
     justify-content: center;
+    gap: 1rem;
   }
 
   .hero {
     padding-top: 3rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
   }
 }
