@@ -22,27 +22,46 @@
           <a href="about.html" class="active">About</a>
           <a href="projects.html">Projects</a>
           <a href="contact.html">Contact</a>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <span class="theme-icon">🌙</span>
+          </button>
         </nav>
       </div>
     </header>
 
     <main>
       <section class="section">
-        <div class="container split-layout">
-          <div>
-            <p class="eyebrow">About us</p>
-            <h1>We help brands communicate clearly and confidently online.</h1>
-            <p>
-              Northstar Studio blends strategy, design, and thoughtful development to create websites that feel calm, clear, and modern.
-            </p>
-          </div>
+        <div class="container">
+          <p class="eyebrow">About</p>
+          <h1>Designing for clarity and impact.</h1>
+          <p>
+            We believe great design is invisible—it works so well that users don't think about it. Our team combines strategy, design, and development to build digital products that matter.
+          </p>
+
           <div class="info-panel">
-            <h2>Our process</h2>
+            <h2>Our Approach</h2>
             <ul>
-              <li>Discover your goals and audience</li>
-              <li>Shape a simple, effective message</li>
-              <li>Build and refine with care</li>
+              <li><strong>Listen:</strong> We start by understanding your goals and users.</li>
+              <li><strong>Design:</strong> We create thoughtful, accessible interfaces.</li>
+              <li><strong>Build:</strong> We code with performance and maintainability in mind.</li>
+              <li><strong>Refine:</strong> We test, iterate, and improve continuously.</li>
             </ul>
+          </div>
+
+          <h2 style="margin-top: 3rem;">Skills</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Frontend Development</h3>
+              <p>HTML, CSS, JavaScript, React, Vue</p>
+            </article>
+            <article class="card">
+              <h3>Design</h3>
+              <p>UI/UX, Figma, Responsive Design</p>
+            </article>
+            <article class="card">
+              <h3>Performance</h3>
+              <p>Optimization, Accessibility, SEO</p>
+            </article>
           </div>
         </div>
       </section>
@@ -54,5 +73,7 @@
         <p>Crafted for thoughtful digital storytelling.</p>
       </div>
     </footer>
+
+    <script src="theme.js"></script>
   </body>
 </html>
