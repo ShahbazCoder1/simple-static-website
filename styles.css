@@ -272,6 +272,66 @@ html[data-theme="dark"] .card:hover {
   color: var(--text-secondary);
 }
 
+/* Project Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 2rem 0;
+  padding-bottom: 1rem;
+}
+
+.filter-btn {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-color);
+  background-color: var(--bg-primary);
+}
+
+.filter-btn.active {
+  background-color: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+.filter-btn:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Project Cards */
+.project-card {
+  position: relative;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.project-card.hidden {
+  display: none;
+}
+
+.project-category {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .contact-layout {
   grid-template-columns: 1fr 1fr;
 }
@@ -360,5 +420,18 @@ textarea:focus {
   .footer-content {
     flex-direction: column;
     text-align: center;
+  }
+
+  /* Mobile Filters */
+  .filters {
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    min-width: 80px;
+    font-size: 0.85rem;
+    padding: 0.45rem 0.75rem;
   }
 }

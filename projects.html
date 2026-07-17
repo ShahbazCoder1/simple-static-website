@@ -37,18 +37,47 @@
             <h1>Selected projects and ideas worth sharing.</h1>
             <p class="lead">A few small concept pieces that highlight a thoughtful mix of structure, clarity, and visual design.</p>
           </div>
-          <div class="card-grid">
-            <article class="card">
+
+          <!-- Project Filters -->
+          <div class="filters" role="group" aria-label="Project category filters">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" data-filter="web-design" aria-pressed="false">Web Design</button>
+            <button class="filter-btn" data-filter="development" aria-pressed="false">Development</button>
+            <button class="filter-btn" data-filter="branding" aria-pressed="false">Branding</button>
+            <button class="filter-btn" data-filter="strategy" aria-pressed="false">Strategy</button>
+          </div>
+
+          <!-- Project Grid -->
+          <div class="card-grid" id="projectGrid">
+            <article class="card project-card" data-category="web-design">
               <h3>Launchpad Landing</h3>
               <p>A clean campaign page with a strong hero, concise messaging, and a clear call to action.</p>
+              <span class="project-category">Web Design</span>
             </article>
-            <article class="card">
+            <article class="card project-card" data-category="development">
               <h3>Studio Portfolio</h3>
               <p>A polished showcase experience built to highlight services, profile, and contact information.</p>
+              <span class="project-category">Development</span>
             </article>
-            <article class="card">
+            <article class="card project-card" data-category="branding">
               <h3>Local Business Site</h3>
               <p>A simple, warm website concept designed to feel approachable while staying highly usable.</p>
+              <span class="project-category">Branding</span>
+            </article>
+            <article class="card project-card" data-category="strategy">
+              <h3>Digital Strategy Audit</h3>
+              <p>Comprehensive analysis and recommendations for improving online presence and market position.</p>
+              <span class="project-category">Strategy</span>
+            </article>
+            <article class="card project-card" data-category="web-design">
+              <h3>SaaS Dashboard</h3>
+              <p>Modern interface for managing business metrics with intuitive navigation and data visualization.</p>
+              <span class="project-category">Web Design</span>
+            </article>
+            <article class="card project-card" data-category="development">
+              <h3>E-Commerce Platform</h3>
+              <p>Full-featured shopping experience with responsive design, checkout optimization, and performance focus.</p>
+              <span class="project-category">Development</span>
             </article>
           </div>
         </div>
@@ -62,6 +91,7 @@
       </div>
     </footer>
 
-    <script src="theme.js"><\/script>
+    <script src="theme.js"></script>
+    <script src="filters.js"></script>
   </body>
 </html>
