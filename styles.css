@@ -367,6 +367,84 @@ textarea:focus {
   border-color: var(--accent-color);
 }
 
+/* Form Validation */
+.form-wrapper {
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.error-message {
+  display: none;
+  color: #d32f2f;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: -0.2rem;
+}
+
+.form-group.has-error .error-message {
+  display: block;
+}
+
+.form-group.has-error input,
+.form-group.has-error textarea {
+  border-color: #d32f2f;
+  background-color: rgba(211, 47, 47, 0.04);
+}
+
+.form-group.has-error input:focus,
+.form-group.has-error textarea:focus {
+  outline: 2px solid rgba(211, 47, 47, 0.2);
+  border-color: #d32f2f;
+}
+
+html[data-theme="dark"] .form-group.has-error input,
+html[data-theme="dark"] .form-group.has-error textarea {
+  border-color: #ff6b6b;
+  background-color: rgba(255, 107, 107, 0.08);
+}
+
+html[data-theme="dark"] .form-group.has-error input:focus,
+html[data-theme="dark"] .form-group.has-error textarea:focus {
+  outline: 2px solid rgba(255, 107, 107, 0.2);
+  border-color: #ff6b6b;
+}
+
+html[data-theme="dark"] .error-message {
+  color: #ff6b6b;
+}
+
+.success-message {
+  background-color: #4caf50;
+  color: white;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+  animation: slideDown 0.3s ease;
+}
+
+html[data-theme="dark"] .success-message {
+  background-color: #45a049;
+  box-shadow: 0 2px 8px rgba(69, 160, 73, 0.4);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--border-color);
   padding: 1.5rem 0 2rem;
